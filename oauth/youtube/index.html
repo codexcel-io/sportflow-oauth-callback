@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sportflow Live — YouTube sign-in</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background: #02152b;
+        color: #f5f7fa;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 24px;
+        text-align: center;
+      }
+      a {
+        color: #7ac506;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Returning to Sportflow Live…</h1>
+      <p id="status">Completing YouTube authorization.</p>
+      <p>
+        If the app does not open,
+        <a id="manual" href="#">tap here</a>.
+      </p>
+    </main>
+    <script>
+      (function () {
+        // Google redirects here with ?code=&state= (Web client HTTPS URI).
+        // We bounce into the Android app deep link.
+        var qs = window.location.search || '';
+        var deepLink = 'sportflowlive://oauth/youtube' + qs;
+        var status = document.getElementById('status');
+        var manual = document.getElementById('manual');
+        manual.setAttribute('href', deepLink);
+        status.textContent = 'Opening Sportflow Live…';
+        window.location.replace(deepLink);
+        setTimeout(function () {
+          status.textContent =
+            'If nothing happened, open Sportflow Live and try Link YouTube Channel again.';
+        }, 2500);
+      })();
+    </script>
+  </body>
+</html>
+
